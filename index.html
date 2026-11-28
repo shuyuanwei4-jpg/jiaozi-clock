@@ -140,9 +140,49 @@
   <script>
   (() => {
     "use strict";
-    /* Angles are clockwise radians from twelve. The caller supplies a uniform
+    // Lift the curved edge between the two hand tips straight up into the page.
+// A single filled path keeps overlapping faces seamless as the hands cross.
+function drawRisingLight(ctx, hour, sweep, top, lift) {
+  const sections = Math.max(1, Math.ceil(Math.abs(sweep) / .06));
+  const rim = [];
+  for (let i = 0; i <= sections; i++) {
+    const t = i / sections;
+    const radians = hour + sweep * t;
+    const radius = 240 + (475 - 240) * t;
+    rim.push({ x: Math.sin(radians) * radius, y: -Math.cos(radians) * radius });
+  }
+  const bottom = Math.max(0, ...rim.map(p => p.y));
+  const rimTop = Math.min(...rim.map(p => p.y));
+  const ceiling = rimTop + (top - rimTop) * lift;
+  const color = ctx.createLinearGradient(0, ceiling, 0, bottom);
+  color.addColorStop(0, 'rgba(237, 201, 248, 0.02)');
+  color.addColorStop(.30, 'rgba(220, 179, 250, 0.30)');
+  color.addColorStop(.68, 'rgba(175, 159, 255, 0.60)');
+  color.addColorStop(1, 'rgba(81, 114, 255, 0.80)');
+
+  const ribbon = new Path2D();
+  // Even when the two tips align vertically, keep a fine sliver of light.
+  const xs = rim.map(p => p.x);
+  const lip = Math.max(0, (30 - (Math.max(...xs) - Math.min(...xs))) / 2);
+  for (let i = 1; i < rim.length; i++) {
+    const a = rim[i - 1], b = rim[i];
+    const [left, right] = a.x <= b.x ? [a, b] : [b, a];
+    ribbon.moveTo(left.x - lip, ceiling);
+    ribbon.lineTo(right.x + lip, ceiling);
+    ribbon.lineTo(right.x + lip, right.y);
+    ribbon.lineTo(left.x - lip, left.y);
+    ribbon.closePath();
+  }
+  ribbon.moveTo(0, 0);
+  for (const p of sweep < 0 ? rim.reverse() : rim) ribbon.lineTo(p.x, p.y);
+  ribbon.closePath();
+  ctx.fillStyle = color;
+  ctx.fill(ribbon);
+}
+
+/* Angles are clockwise radians from twelve. The caller supplies a uniform
    2560 × 1600 design transform and clears the canvas before each frame. */
-function drawDial(ctx, { hour, minute, second = 0, beatPulse = 0, selected = false }) {
+function drawDial(ctx, { hour, minute, second = 0, beatPulse = 0, selected = false, riseHeight = 797, lift = 1 }) {
   const tau = 2 * Math.PI;
   const upright = -Math.PI / 2;
   const angle = value => Number.isFinite(value) ? value % tau : 0;
@@ -154,8 +194,9 @@ function drawDial(ctx, { hour, minute, second = 0, beatPulse = 0, selected = fal
   // Work in the reference artwork's proportions, with a 317-unit minute hand.
   ctx.scale(2 / 3, 2 / 3);
 
+  const sweep = Math.atan2(Math.sin(m - h), Math.cos(m - h));
+  drawRisingLight(ctx, h, sweep, -riseHeight * 1.5, lift);
   if (selected) {
-    const sweep = Math.atan2(Math.sin(m - h), Math.cos(m - h));
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.arc(0, 0, 475, h + upright, h + upright + sweep, sweep < 0);
@@ -411,7 +452,12 @@ function paintDial(date) {
   ctx.setTransform(pixelRatio * dialScale,0,0,pixelRatio * dialScale,pixelRatio * offsetX,pixelRatio * offsetY);
   const beatPulse = beat && !motion.matches ? Math.exp(-date.getMilliseconds() / 115) : 0;
   const second = (date.getSeconds() + (motion.matches ? 0 : date.getMilliseconds() / 1000)) * tau / 60;
-  drawDial(ctx, { ...hands, second, beatPulse, selected: selectedIndex !== null });
+  let lift = 1;
+  if (selectedIndex !== null && transition && !motion.matches) {
+    const t = Math.min(1, Math.max(0, (performance.now() - transition.start) / transition.duration));
+    lift = .25 + .75 * (1 - (1 - t) * (1 - t));
+  }
+  drawDial(ctx, { ...hands, second, beatPulse, selected: selectedIndex !== null, riseHeight: dialY / dialScale, lift });
 }
 function frame(now) {
   const delta = lastFrame ? Math.min(100, now - lastFrame) : 0;
