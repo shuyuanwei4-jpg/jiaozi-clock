@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fefefe">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="饺子的十八个片刻。点选一个步骤，让时钟拨向它的时间。">
   <title>@jiaozi — TIME</title>
   <style>
@@ -17,16 +17,18 @@
 
     :root {
       --u: min(.0390625vw, .0703125dvh);
-      --blue: #00a5eb;
+      --blue: #074dff;
+      --green: #0cc566;
+      --lilac: #edc9f8;
       --display: "Jiaozi Bauhaus", "Bauhaus 93", sans-serif;
       --chinese: Arial, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
-      --pointer: url("data:image/png;base64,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") 2 2;
+      --pointer: url("data:image/png;base64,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") 2 2;
       color-scheme: light;
       font-family: var(--chinese);
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; width: 100%; height: 100%; }
-    body { color: #080808; background: #fefefe url("data:image/webp;base64,UklGRkIBAABXRUJQVlA4IDYBAADwEwCdASoAAQABPjkcjUUiIaEQFAAgA4S0t29gr7/tV4jfn9ACewD3gUqZnIe+2VmXvrN9HaQ0qBY9KUugdQv/RqiLkxlLstE2C7SoFku14kTim3C5Rk7kRRPJSsVpKP1OIiUKEQ6d07p2U7iixlFIuuyNJ/IiirSEWRbuQZ5OFTSqIEJ/rg3QiIiah4jYXqUEAETgomOboxEIn6jFXVQk9Gv5IgQgCAAA/v25Zjm50NCRY+kSaJE7SyCkj1xPCXwHk3eB779T1SMNAKPDngJKce+UVqWUpqFngR+uUbuCl/FcKWN0X96ofpV8KRbNL6qij7OYNyl9QO6welrxE886KWLWRpP540SfWjT+wCUPmzmxV7NOBSNXb6o0iNToikYD0HBAdJvjuz2B74ymzFC8g3dIAAAA") repeat; }
+    body { color: #080808; background: #fff; }
     button { font: inherit; color: inherit; border: 0; padding: 0; background: none; border-radius: 0; }
     button:enabled { cursor: var(--pointer), pointer; touch-action: manipulation; }
     button:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
@@ -39,22 +41,23 @@
     .mark { position: absolute; left: 20.35%; width: 19.53%; height: auto; top: 53.2%; transform: translateY(-50%); }
     nav { position: absolute; right: 3.68%; top: 53.6%; transform: translateY(-50%); display: flex; align-items: center; gap: calc(105 * var(--u)); }
     .mode { display: grid; place-items: center; pointer-events: auto; }
-    #time { width: calc(169 * var(--u)); height: calc(72 * var(--u)); background: #fff; border: calc(18 * var(--u)) solid #ddd; line-height: 0.7; }
+    #time { width: calc(169 * var(--u)); height: calc(72 * var(--u)); background: #fff; border: calc(18 * var(--u)) solid var(--lilac); line-height: 0.7; }
     #sound:disabled { color: #070707; opacity: 1; cursor: default; -webkit-text-fill-color: #070707; }
     .step-anchor { position: absolute; top: 0; left: 0; width: 0; height: 0; will-change: transform; }
     .step-card {
       position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); width: var(--width);
       height: calc(60 * var(--u)); isolation: isolate; pointer-events: auto;
-      background: var(--card); box-shadow: inset 0 0 calc(5 * var(--u)) rgba(255,255,255,.64);
+      background: var(--card);
       transition: width .36s cubic-bezier(.16,.8,.2,1), height .32s ease;
       white-space: nowrap; -webkit-tap-highlight-color: transparent; user-select: none;
     }
-    .step-anchor:nth-child(3n+1) { --card: #dedddd; }
-    .step-anchor:nth-child(3n+2) { --card: #ff9bdc; }
-    .step-anchor:nth-child(3n) { --card: #58fa92; }
+    .step-anchor:nth-child(3n+1) { --card: var(--lilac); }
+    .step-anchor:nth-child(3n+2) { --card: var(--blue); --ink: #fff; }
+    .step-anchor:nth-child(3n) { --card: var(--green); }
+    .ink-base { color: var(--ink,#080808); }
     .step-card::before {
       position: absolute; content: ""; inset: 0; z-index: -1;
-      background: #fff; border: max(1px, calc(5 * var(--u))) solid #dedddd;
+      background: #fff; border: max(1px, calc(5 * var(--u))) solid var(--card);
       clip-path: inset(0 100% 0 0);
       transition: clip-path .38s cubic-bezier(.22,.85,.18,1);
     }
@@ -71,7 +74,7 @@
     .step-anchor:has(:focus-visible), .step-anchor:has([aria-pressed="true"]) { z-index: 2; }
     @media (hover:hover) {
       .step-card[aria-pressed="false"]:hover::before { clip-path: inset(0); }
-      .step-card[aria-pressed="false"]:hover .ink-base { transform: translateX(calc(4 * var(--u))); }
+      .step-card[aria-pressed="false"]:hover .ink-base { transform: translateX(calc(4 * var(--u))); color: #080808; }
     }
     .levels { position: absolute; bottom: 5.8%; left: 50%; transform: translateX(-50%); display: flex; align-items: flex-end; gap: calc(30 * var(--u)); }
     .level { display: block; border-radius: 50%; background: #dadada; width: calc(var(--size) * var(--u)); aspect-ratio: 1; }
@@ -137,115 +140,47 @@
   <script>
   (() => {
     "use strict";
-    /* Draw into an already-scaled 2560 × 1600 context. Both angles are radians,
-   clockwise from twelve. A beatPulse from 0 to 1 gently expands the blue pin. */
-const drawDial = (() => {
+    /* Angles are clockwise radians from twelve. The caller supplies a uniform
+   2560 × 1600 design transform and clears the canvas before each frame. */
+function drawDial(ctx, { hour, minute, second = 0, beatPulse = 0, selected = false }) {
   const tau = 2 * Math.PI;
-  const cx = 1283;
-  const cy = 797;
-  const hourLength = 190;
-  const minuteLength = 370;
-  let tickPath;
+  const upright = -Math.PI / 2;
+  const angle = value => Number.isFinite(value) ? value % tau : 0;
+  const h = angle(hour);
+  const m = angle(minute);
 
-  function project(angle, radius, side = 0) {
-    const sin = Math.sin(angle);
-    const cos = Math.cos(angle);
-    const x = radius * sin + side * cos;
-    const y = -radius * cos + side * sin;
-    const perspective = 1 / (1 - y * 0.000065);
-    return { x: cx + x * perspective, y: cy + y * 0.37 * perspective };
-  }
+  ctx.save();
+  ctx.translate(1283, 797);
+  // Work in the reference artwork's proportions, with a 317-unit minute hand.
+  ctx.scale(2 / 3, 2 / 3);
 
-  function polygon(path, points) {
-    path.moveTo(points[0].x, points[0].y);
-    for (let i = 1; i < points.length; i++) {
-      path.lineTo(points[i].x, points[i].y);
-    }
-    path.closePath();
-  }
-
-  function ticks() {
-    const path = new Path2D();
-    for (let i = 0; i < 60; i++) {
-      const major = i % 5 === 0;
-      const angle = i * tau / 60;
-      const outer = major ? 506 : 488;
-      const inner = major ? 392 : 412;
-      const halfWidth = major ? 9.7 : 2.5;
-      polygon(path, [
-        project(angle, inner, -halfWidth), project(angle, outer, -halfWidth),
-        project(angle, outer, halfWidth), project(angle, inner, halfWidth)
-      ]);
-    }
-    return path;
-  }
-
-  function drawLight(ctx, hour, minute, top) {
-    const sweep = Math.atan2(Math.sin(minute - hour), Math.cos(minute - hour));
-    const span = Math.abs(sweep);
-    if (span < 0.00001) return;
-
-    // The lit floor joins the two tips. Its curved outer edge rises vertically,
-    // leaving the shape of the hands visible at the base of the light.
-    const arc = [];
-    const segments = Math.max(2, Math.ceil(span / 0.045));
-    for (let i = 0; i <= segments; i++) {
-      const t = i / segments;
-      arc.push(project(hour + t * sweep, hourLength + t * (minuteLength - hourLength)));
-    }
-    const shape = new Path2D();
-    polygon(shape, [{ x: cx, y: cy }, ...(sweep < 0 ? arc.slice().reverse() : arc)]);
-    for (let i = 1; i < arc.length; i++) {
-      const a = arc[i - 1];
-      const b = arc[i];
-      const left = a.x <= b.x ? a : b;
-      const right = a.x <= b.x ? b : a;
-      polygon(shape, [{ x: left.x, y: top }, { x: right.x, y: top }, right, left]);
-    }
-
-    const bottom = Math.max(cy, ...arc.map(p => p.y));
-    const wash = ctx.createLinearGradient(0, top, 0, bottom);
-    wash.addColorStop(0, 'rgba(255, 250, 201, 0.22)');
-    wash.addColorStop(0.40, 'rgba(255, 249, 159, 0.89)');
-    wash.addColorStop(0.75, 'rgba(250, 242, 94, 0.95)');
-    wash.addColorStop(1, 'rgba(249, 238, 49, 0.97)');
-    ctx.save();
-    ctx.globalAlpha *= Math.min(1, span / 0.035);
-    ctx.fillStyle = wash;
-    ctx.fill(shape);
-    ctx.restore();
-  }
-
-  function hand(ctx, angle, length, tail, baseWidth, tipWidth) {
-    const path = new Path2D();
-    polygon(path, [
-      project(angle, -tail, -baseWidth / 2), project(angle, 0, -baseWidth / 2),
-      project(angle, length, -tipWidth / 2), project(angle, length, tipWidth / 2),
-      project(angle, 0, baseWidth / 2), project(angle, -tail, baseWidth / 2)
-    ]);
-    ctx.fill(path);
-  }
-
-  return function drawDial(ctx, { hour, minute, beatPulse = 0, lightTop = -1 }) {
-    hour = Number.isFinite(hour) ? hour % tau : 0;
-    minute = Number.isFinite(minute) ? minute % tau : 0;
-    const pulse = Math.min(1, Math.max(0, beatPulse)) || 0;
-    if (!tickPath) tickPath = ticks();
-
-    ctx.save();
-    ctx.fillStyle = '#080808';
-    ctx.fill(tickPath);
-    drawLight(ctx, hour, minute, lightTop);
-    ctx.fillStyle = '#080808';
-    hand(ctx, hour, hourLength, 17, 5.8, 2.7);
-    hand(ctx, minute, minuteLength, 110, 8.6, 1.4);
+  if (selected) {
+    const sweep = Math.atan2(Math.sin(m - h), Math.cos(m - h));
     ctx.beginPath();
-    ctx.ellipse(cx, cy + 1, 28 + pulse, 12.7 + pulse * 0.5, 0, 0, tau);
-    ctx.fillStyle = '#01a5eb';
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, 475, h + upright, h + upright + sweep, sweep < 0);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(187, 123, 246, 0.12)';
     ctx.fill();
+  }
+
+  const pulse = Math.max(0, Math.min(1, beatPulse)) || 0;
+  const hub = 90 + pulse * 2;
+  ctx.fillStyle = '#edc9f8';
+  ctx.fillRect(-hub / 2, -hub / 2, hub, hub);
+
+  function hand(direction, length, tail, width, color) {
+    ctx.save();
+    ctx.rotate(direction);
+    ctx.fillStyle = color;
+    ctx.fillRect(-width / 2, -length, width, length + tail);
     ctx.restore();
-  };
-})();
+  }
+  hand(h, 240, 36, 15, '#000000');
+  hand(m, 475, 36, 21, '#074dff');
+  hand(angle(second), 443, 98, 6, '#0cc566');
+  ctx.restore();
+}
 
     // Widths and orbit landmarks are in the reference's 2560 × 1600 coordinate space.
 // Durations are in seconds for one household batch of about 40 dumplings.
@@ -288,7 +223,7 @@ const portraitPath = [
   [.226,.603], [.217,.524], [.207,.445], [.218,.366], [.23,.287], [.265,.208]
 ];
 
-let width, height, dialX, dialY, scaleX, scaleY, pixelRatio, unit;
+let width, height, dialX, dialY, dialScale, pixelRatio, unit;
 let selectedIndex = null;
 let phase = 0;
 let lastFrame = 0;
@@ -349,10 +284,9 @@ function sizeScene() {
   canvas.width = Math.max(1, Math.round(width * pixelRatio));
   canvas.height = Math.max(1, Math.round(height * pixelRatio));
   const small = portrait.matches;
-  scaleX = width / (small ? 2660 : 2560);
-  scaleY = small ? width / 1850 : height / 1600;
-  dialX = small ? width * .5 : 1283 * scaleX;
-  dialY = small ? height * .495 : 797 * scaleY;
+  dialScale = small ? Math.min(width / 1850, height / 1600) : Math.min(width / 2560, height / 1600);
+  dialX = small ? width * .5 : width * 1283 / 2560;
+  dialY = small ? height * .495 : height * 797 / 1600;
   // Resolve the same CSS scale used by the card type and chrome.
   unit = small ? Math.min(.72, Math.max(.38, width * .00081)) : Math.min(width / 2560, height * .000703125);
   const family = getComputedStyle(document.documentElement).getPropertyValue("--chinese");
@@ -437,15 +371,9 @@ function placeCards() {
 
 function stepHands(i) {
   const p = positions[i];
-  // Undo the perspective flattening before aiming at a label in screen space.
-  const direction = Math.atan2((p.x - dialX) / scaleX, (dialY - p.y) / (scaleY * .37));
+  const direction = Math.atan2(p.x - dialX, dialY - p.y);
   const halfSpan = steps[i].seconds * tau / 7200;
-  const first = direction - halfSpan;
-  const last = direction + halfSpan;
-  // Keep the longer tip on the outer side of the projected light column.
-  return Math.abs(Math.sin(first)) > Math.abs(Math.sin(last))
-    ? { hour: last, minute: first }
-    : { hour: first, minute: last };
+  return { hour: direction - halfSpan, minute: direction + halfSpan };
 }
 function ahead(start, target, extraTurns) {
   return start + ((target - start) % tau + tau) % tau + extraTurns * tau;
@@ -461,7 +389,7 @@ function choose(index) {
   } else {
     transition = {
       start: performance.now(), duration: index === null ? 700 : 1060,
-      from: { ...hands },
+      from: { ...hands }, target,
       to: { hour: ahead(hands.hour, target.hour, 1), minute: ahead(hands.minute, target.minute, 2) }
     };
   }
@@ -476,31 +404,37 @@ function choose(index) {
 }
 
 function paintDial(date) {
-  const offsetX = dialX - 1283 * scaleX;
-  const offsetY = dialY - 797 * scaleY;
+  const offsetX = dialX - 1283 * dialScale;
+  const offsetY = dialY - 797 * dialScale;
   ctx.setTransform(1,0,0,1,0,0);
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.setTransform(pixelRatio * scaleX,0,0,pixelRatio * scaleY,pixelRatio * offsetX,pixelRatio * offsetY);
+  ctx.setTransform(pixelRatio * dialScale,0,0,pixelRatio * dialScale,pixelRatio * offsetX,pixelRatio * offsetY);
   const beatPulse = beat && !motion.matches ? Math.exp(-date.getMilliseconds() / 115) : 0;
-  drawDial(ctx, { ...hands, beatPulse, lightTop: -offsetY / scaleY - 1 });
+  const second = (date.getSeconds() + (motion.matches ? 0 : date.getMilliseconds() / 1000)) * tau / 60;
+  drawDial(ctx, { ...hands, second, beatPulse, selected: selectedIndex !== null });
 }
 function frame(now) {
   const delta = lastFrame ? Math.min(100, now - lastFrame) : 0;
   lastFrame = now;
   const date = new Date();
   const live = selectedIndex === null;
-  if (live && !heldPointer && !motion.matches) {
-    phase = (phase + delta * count / period) % count;
+  if (!heldPointer && !motion.matches) {
+    const orbitSpeed = live ? 1 : .32;
+    phase = (phase + delta * orbitSpeed * count / period) % count;
     placeCards();
   }
+  const target = live ? liveHands(date) : stepHands(selectedIndex);
   if (transition) {
     const t = Math.min(1, (now - transition.start) / transition.duration);
     const ease = 1 - Math.pow(1 - t, 3);
-    hands.hour = transition.from.hour + (transition.to.hour - transition.from.hour) * ease;
-    hands.minute = transition.from.minute + (transition.to.minute - transition.from.minute) * ease;
+    for (const hand of ["hour", "minute"]) {
+      const drift = target[hand] - transition.target[hand];
+      const end = transition.to[hand] + Math.atan2(Math.sin(drift), Math.cos(drift));
+      hands[hand] = transition.from[hand] + (end - transition.from[hand]) * ease;
+    }
     if (t === 1) transition = null;
-  } else if (live) {
-    hands = liveHands(date);
+  } else {
+    hands = target;
   }
   const time = String(date.getHours()).padStart(2,"0") + ":" + String(date.getMinutes()).padStart(2,"0");
   if (time !== liveTimeText) {
