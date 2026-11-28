@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fefefe">
+  <meta name="description" content="饺子的十八个片刻。点选一个步骤，让时钟拨向它的时间。">
+  <title>@jiaozi — TIME</title>
+  <style>
+    @font-face {
+  font-family: "Jiaozi Bauhaus";
+  src: local("Bauhaus 93"), local("Bauhaus93"), url("data:font/woff2;base64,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") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+    :root {
+      --u: min(.0390625vw, .0703125dvh);
+      --blue: #00a5eb;
+      --display: "Jiaozi Bauhaus", "Bauhaus 93", sans-serif;
+      --chinese: Arial, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      --pointer: url("data:image/png;base64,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") 2 2;
+      color-scheme: light;
+      font-family: var(--chinese);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; }
+    body { color: #080808; background: #fefefe url("data:image/webp;base64,UklGRkIBAABXRUJQVlA4IDYBAADwEwCdASoAAQABPjkcjUUiIaEQFAAgA4S0t29gr7/tV4jfn9ACewD3gUqZnIe+2VmXvrN9HaQ0qBY9KUugdQv/RqiLkxlLstE2C7SoFku14kTim3C5Rk7kRRPJSsVpKP1OIiUKEQ6d07p2U7iixlFIuuyNJ/IiirSEWRbuQZ5OFTSqIEJ/rg3QiIiah4jYXqUEAETgomOboxEIn6jFXVQk9Gv5IgQgCAAA/v25Zjm50NCRY+kSaJE7SyCkj1xPCXwHk3eB779T1SMNAKPDngJKce+UVqWUpqFngR+uUbuCl/FcKWN0X96ofpV8KRbNL6qij7OYNyl9QO6welrxE886KWLWRpP540SfWjT+wCUPmzmxV7NOBSNXb6o0iNToikYD0HBAdJvjuz2B74ymzFC8g3dIAAAA") repeat; }
+    button { font: inherit; color: inherit; border: 0; padding: 0; background: none; border-radius: 0; }
+    button:enabled { cursor: var(--pointer), pointer; touch-action: manipulation; }
+    button:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    #scene { width: 100%; height: 100dvh; position: relative; overflow: hidden; isolation: isolate; }
+    #dial, #orbit { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #dial, #orbit { pointer-events: none; }
+    .masthead { position: absolute; inset: 0 0 auto; height: 10%; z-index: 3; pointer-events: none; }
+    h1, .mode { font: 400 calc(48 * var(--u))/1 var(--display); margin: 0; white-space: nowrap; }
+    h1 { position: absolute; left: 2.95%; top: 53.5%; transform: translateY(-50%); }
+    .mark { position: absolute; left: 20.35%; width: 19.53%; height: auto; top: 53.2%; transform: translateY(-50%); }
+    nav { position: absolute; right: 3.68%; top: 53.6%; transform: translateY(-50%); display: flex; align-items: center; gap: calc(105 * var(--u)); }
+    .mode { display: grid; place-items: center; pointer-events: auto; }
+    #time { width: calc(169 * var(--u)); height: calc(72 * var(--u)); background: #fff; border: calc(18 * var(--u)) solid #ddd; line-height: 0.7; }
+    #sound:disabled { color: #070707; opacity: 1; cursor: default; -webkit-text-fill-color: #070707; }
+    .step-anchor { position: absolute; top: 0; left: 0; width: 0; height: 0; will-change: transform; }
+    .step-card {
+      position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); width: var(--width);
+      height: calc(60 * var(--u)); isolation: isolate; pointer-events: auto;
+      background: var(--card); box-shadow: inset 0 0 calc(5 * var(--u)) rgba(255,255,255,.64);
+      transition: width .36s cubic-bezier(.16,.8,.2,1), height .32s ease;
+      white-space: nowrap; -webkit-tap-highlight-color: transparent; user-select: none;
+    }
+    .step-anchor:nth-child(3n+1) { --card: #dedddd; }
+    .step-anchor:nth-child(3n+2) { --card: #ff9bdc; }
+    .step-anchor:nth-child(3n) { --card: #58fa92; }
+    .step-card::before {
+      position: absolute; content: ""; inset: 0; z-index: -1;
+      background: #fff; border: max(1px, calc(5 * var(--u))) solid #dedddd;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path .38s cubic-bezier(.22,.85,.18,1);
+    }
+    .ink { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .name { display: block; flex: none; font: 500 calc(50 * var(--u))/1.12 var(--chinese); transform: scale(var(--stretch),.75); }
+    .ink-front { opacity: 0; transform: translateX(-12%); gap: calc(22 * var(--u)); }
+    .ink-front, .ink-base { transition: transform .38s cubic-bezier(.22,.85,.18,1), opacity .21s ease; }
+    .ink-front .name { font-size: calc(45 * var(--u)); transform: scaleY(.91); }
+    .duration { font: 500 calc(22 * var(--u))/1 var(--chinese); color: #555; }
+    .step-card[aria-pressed="true"] { width: var(--open-width); height: calc(72 * var(--u)); }
+    .step-card[aria-pressed="true"]::before { clip-path: inset(0); }
+    .step-card[aria-pressed="true"] .ink-base { opacity: 0; transform: translateX(12%); }
+    .step-card[aria-pressed="true"] .ink-front { opacity: 1; transform: translateX(0); }
+    .step-anchor:has(:focus-visible), .step-anchor:has([aria-pressed="true"]) { z-index: 2; }
+    @media (hover:hover) {
+      .step-card[aria-pressed="false"]:hover::before { clip-path: inset(0); }
+      .step-card[aria-pressed="false"]:hover .ink-base { transform: translateX(calc(4 * var(--u))); }
+    }
+    .levels { position: absolute; bottom: 5.8%; left: 50%; transform: translateX(-50%); display: flex; align-items: flex-end; gap: calc(30 * var(--u)); }
+    .level { display: block; border-radius: 50%; background: #dadada; width: calc(var(--size) * var(--u)); aspect-ratio: 1; }
+    .level:first-child { --size: 63; }
+    .level:nth-child(2) { --size: 52; }
+    .level:last-child { --size: 34; background: var(--blue); }
+    #beat {
+      position: absolute; right: 4.4%; bottom: 9.1%; width: calc(314 * var(--u)); height: calc(106 * var(--u));
+      display: flex; align-items: center; justify-content: flex-end; gap: calc(27 * var(--u)); padding-right: calc(14 * var(--u));
+      border: 1px solid rgba(0,0,0,.055); border-radius: 999px;
+      background: linear-gradient(145deg, #efefef, #fcfcfc 70%, #f1f1f1);
+      box-shadow: 0 calc(16 * var(--u)) calc(28 * var(--u)) rgba(0,0,0,.075), inset 0 1px 2px #fff;
+      font: 400 calc(34 * var(--u))/1 var(--display); color: #444;
+    }
+    .rocker { position: relative; display: flex; align-items: center; width: calc(136 * var(--u)); height: calc(76 * var(--u)); border-radius: 99px; background: #141414; transition: background .2s; }
+    .rocker::after { content: ""; position: absolute; right: calc(4 * var(--u)); top: 50%; width: calc(66 * var(--u)); aspect-ratio: 1; transform: translateY(-50%); border-radius: 100%; background: linear-gradient(125deg,#fff,#f6f6f6); box-shadow: 0 1px 4px #0003; transition: right .23s ease; }
+    .switch-value { position: absolute; left: calc(22 * var(--u)); color: white; font-size: calc(24 * var(--u)); }
+    #beat[aria-pressed="false"] .rocker { background: #a5a5a5; }
+    #beat[aria-pressed="false"] .rocker::after { right: calc(66 * var(--u)); }
+    #beat[aria-pressed="false"] .switch-value { left: auto; right: calc(12 * var(--u)); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-aspect-ratio: 1/1) {
+      :root { --u: clamp(.38px, .081vw, .72px); }
+      .masthead { height: 11%; }
+      h1 { left: 5%; }
+      nav { right: 5%; gap: 4vw; }
+      .mark { width: 15%; left: 32%; }
+      .name { font-size: var(--mobile-font); transform: scale(1,.88); }
+      .step-card { width: var(--mobile-width); height: clamp(24px,3.1dvh,40px); }
+      .step-card::after { content: ""; position: absolute; inset: -4px 0; }
+      .step-card[aria-pressed="true"] { width: var(--mobile-width); height: clamp(36px,4.6dvh,54px); }
+      .ink-front { flex-direction: column; gap: 0; }
+      .ink-front .name { font-size: var(--mobile-font); }
+      .duration { font-size: clamp(9px,1.7vw,13px); }
+      #beat { right: 5%; bottom: 4%; }
+      .levels { bottom: 4%; left: 5%; transform: none; gap: calc(20 * var(--u)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+  <main id="scene" aria-label="饺子时钟">
+    <header class="masthead">
+      <h1 lang="en">@jiaozi</h1>
+      <img class="mark" src="data:image/png;base64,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" alt="">
+      <nav aria-label="视图">
+        <button id="time" class="mode" lang="en" aria-label="TIME，回到现在" aria-current="page">TIME</button>
+        <button id="sound" class="mode" lang="en" aria-label="SOUND，待开放" disabled>SOUND</button>
+      </nav>
+    </header>
+    <canvas id="dial" role="img" aria-label="本地时间"></canvas>
+    <section id="orbit" aria-label="四人份饺子的十八个步骤"></section>
+    <div class="levels" role="img" aria-label="节日、时令、烹饪，当前位于烹饪">
+      <span class="level"></span><span class="level"></span><span class="level"></span>
+    </div>
+    <button id="beat" aria-label="表盘节拍" aria-pressed="true" title="切换表盘节拍">
+      <span lang="en">BEAT</span><span class="rocker"><span class="switch-value" lang="en">ON</span></span>
+    </button>
+    <p class="sr-only" id="announcement" role="status"></p>
+  </main>
+  <script>
+  (() => {
+    "use strict";
+    /* Draw into an already-scaled 2560 × 1600 context. Both angles are radians,
+   clockwise from twelve. A beatPulse from 0 to 1 gently expands the blue pin. */
+const drawDial = (() => {
+  const tau = 2 * Math.PI;
+  const cx = 1283;
+  const cy = 797;
+  const hourLength = 190;
+  const minuteLength = 370;
+  let tickPath;
+
+  function project(angle, radius, side = 0) {
+    const sin = Math.sin(angle);
+    const cos = Math.cos(angle);
+    const x = radius * sin + side * cos;
+    const y = -radius * cos + side * sin;
+    const perspective = 1 / (1 - y * 0.000065);
+    return { x: cx + x * perspective, y: cy + y * 0.37 * perspective };
+  }
+
+  function polygon(path, points) {
+    path.moveTo(points[0].x, points[0].y);
+    for (let i = 1; i < points.length; i++) {
+      path.lineTo(points[i].x, points[i].y);
+    }
+    path.closePath();
+  }
+
+  function ticks() {
+    const path = new Path2D();
+    for (let i = 0; i < 60; i++) {
+      const major = i % 5 === 0;
+      const angle = i * tau / 60;
+      const outer = major ? 506 : 488;
+      const inner = major ? 392 : 412;
+      const halfWidth = major ? 9.7 : 2.5;
+      polygon(path, [
+        project(angle, inner, -halfWidth), project(angle, outer, -halfWidth),
+        project(angle, outer, halfWidth), project(angle, inner, halfWidth)
+      ]);
+    }
+    return path;
+  }
+
+  function drawLight(ctx, hour, minute, top) {
+    const sweep = Math.atan2(Math.sin(minute - hour), Math.cos(minute - hour));
+    const span = Math.abs(sweep);
+    if (span < 0.00001) return;
+
+    // The lit floor joins the two tips. Its curved outer edge rises vertically,
+    // leaving the shape of the hands visible at the base of the light.
+    const arc = [];
+    const segments = Math.max(2, Math.ceil(span / 0.045));
+    for (let i = 0; i <= segments; i++) {
+      const t = i / segments;
+      arc.push(project(hour + t * sweep, hourLength + t * (minuteLength - hourLength)));
+    }
+    const shape = new Path2D();
+    polygon(shape, [{ x: cx, y: cy }, ...(sweep < 0 ? arc.slice().reverse() : arc)]);
+    for (let i = 1; i < arc.length; i++) {
+      const a = arc[i - 1];
+      const b = arc[i];
+      const left = a.x <= b.x ? a : b;
+      const right = a.x <= b.x ? b : a;
+      polygon(shape, [{ x: left.x, y: top }, { x: right.x, y: top }, right, left]);
+    }
+
+    const bottom = Math.max(cy, ...arc.map(p => p.y));
+    const wash = ctx.createLinearGradient(0, top, 0, bottom);
+    wash.addColorStop(0, 'rgba(255, 250, 201, 0.22)');
+    wash.addColorStop(0.40, 'rgba(255, 249, 159, 0.89)');
+    wash.addColorStop(0.75, 'rgba(250, 242, 94, 0.95)');
+    wash.addColorStop(1, 'rgba(249, 238, 49, 0.97)');
+    ctx.save();
+    ctx.globalAlpha *= Math.min(1, span / 0.035);
+    ctx.fillStyle = wash;
+    ctx.fill(shape);
+    ctx.restore();
+  }
+
+  function hand(ctx, angle, length, tail, baseWidth, tipWidth) {
+    const path = new Path2D();
+    polygon(path, [
+      project(angle, -tail, -baseWidth / 2), project(angle, 0, -baseWidth / 2),
+      project(angle, length, -tipWidth / 2), project(angle, length, tipWidth / 2),
+      project(angle, 0, baseWidth / 2), project(angle, -tail, baseWidth / 2)
+    ]);
+    ctx.fill(path);
+  }
+
+  return function drawDial(ctx, { hour, minute, beatPulse = 0, lightTop = -1 }) {
+    hour = Number.isFinite(hour) ? hour % tau : 0;
+    minute = Number.isFinite(minute) ? minute % tau : 0;
+    const pulse = Math.min(1, Math.max(0, beatPulse)) || 0;
+    if (!tickPath) tickPath = ticks();
+
+    ctx.save();
+    ctx.fillStyle = '#080808';
+    ctx.fill(tickPath);
+    drawLight(ctx, hour, minute, lightTop);
+    ctx.fillStyle = '#080808';
+    hand(ctx, hour, hourLength, 17, 5.8, 2.7);
+    hand(ctx, minute, minuteLength, 110, 8.6, 1.4);
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 1, 28 + pulse, 12.7 + pulse * 0.5, 0, 0, tau);
+    ctx.fillStyle = '#01a5eb';
+    ctx.fill();
+    ctx.restore();
+  };
+})();
+
+    // Widths and orbit landmarks are in the reference's 2560 × 1600 coordinate space.
+// Durations are in seconds for one household batch of about 40 dumplings.
+const steps = [
+  { name: "蒸笼", seconds: 720, width: 364, point: [1299, 387] },
+  { name: "切菜", seconds: 480, width: 257, point: [1660, 439] },
+  { name: "洗菜", seconds: 300, width: 250, point: [1883, 539] },
+  { name: "调料罐_叮当", seconds: 30, width: 445, point: [2132, 647] },
+  { name: "捣调料", seconds: 180, width: 326, point: [2091, 767] },
+  { name: "拍蒜_菜刀", seconds: 60, width: 407, point: [2126, 882] },
+  { name: "揉面", seconds: 600, width: 244, point: [1952, 1016] },
+  { name: "吃饺子的声音", seconds: 900, width: 464, point: [1854, 1131] },
+  { name: "人声_菜市场", seconds: 900, width: 430, point: [1705, 1218] },
+  { name: "面粉袋", seconds: 60, width: 268, point: [1286, 1221] },
+  { name: "沸水冒泡", seconds: 480, width: 340, point: [943, 1187] },
+  { name: "擀面杖", seconds: 1080, width: 293, point: [725, 1098] },
+  { name: "搅拌馅料", seconds: 300, width: 382, point: [495, 992] },
+  { name: "剁肉", seconds: 600, width: 266, point: [487, 873] },
+  { name: "平底锅煎制", seconds: 540, width: 458, point: [403, 751] },
+  { name: "酥脆咬声", seconds: 5, width: 368, point: [478, 637] },
+  { name: "脚步声", seconds: 120, width: 305, point: [686, 522] },
+  { name: "油锅炸制", seconds: 360, width: 347, point: [892, 432] }
+];
+
+const orbit = document.querySelector("#orbit");
+const canvas = document.querySelector("#dial");
+const ctx = canvas.getContext("2d");
+const measuring = document.createElement("canvas").getContext("2d");
+const timeButton = document.querySelector("#time");
+const beatButton = document.querySelector("#beat");
+const status = document.querySelector("#announcement");
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const portrait = matchMedia("(max-aspect-ratio: 1/1)");
+const tau = 2 * Math.PI;
+const count = steps.length;
+const period = 240000;
+const portraitPath = [
+  [.50,.15], [.735,.208], [.77,.287], [.782,.366], [.793,.445], [.783,.524],
+  [.774,.603], [.75,.682], [.71,.761], [.5,.84], [.29,.761], [.25,.682],
+  [.226,.603], [.217,.524], [.207,.445], [.218,.366], [.23,.287], [.265,.208]
+];
+
+let width, height, dialX, dialY, scaleX, scaleY, pixelRatio, unit;
+let selectedIndex = null;
+let phase = 0;
+let lastFrame = 0;
+let transition = null;
+let hands = liveHands(new Date());
+let beat = true;
+let heldPointer = false;
+let frameId;
+let liveTimeText = "";
+let positions = [];
+
+const cards = steps.map((step, i) => {
+  const anchor = document.createElement("div");
+  anchor.className = "step-anchor";
+  const button = document.createElement("button");
+  button.className = "step-card";
+  button.type = "button";
+  button.dataset.index = i;
+  const label = String(i + 1).padStart(2, "0") + "_" + step.name;
+  const duration = step.seconds < 60 ? step.seconds + " 秒" : step.seconds / 60 + " 分钟";
+  step.label = label;
+  step.duration = duration;
+  button.setAttribute("aria-label", label + "，四人份约 " + duration);
+  button.setAttribute("aria-pressed", "false");
+  const base = document.createElement("span");
+  base.className = "ink ink-base";
+  base.setAttribute("aria-hidden", "true");
+  const name = document.createElement("span");
+  name.className = "name";
+  name.textContent = label;
+  base.append(name);
+  const front = base.cloneNode(true);
+  front.className = "ink ink-front";
+  const durationText = document.createElement("span");
+  durationText.className = "duration";
+  durationText.textContent = "≈" + duration;
+  front.append(durationText);
+  button.append(base, front);
+  anchor.append(button);
+  orbit.append(anchor);
+  button.addEventListener("click", () => choose(selectedIndex === i ? null : i));
+  button.addEventListener("pointerdown", () => { heldPointer = true; });
+  return { anchor, button };
+});
+
+function liveHands(date) {
+  const minutes = date.getMinutes() + (date.getSeconds() + date.getMilliseconds() / 1000) / 60;
+  return {
+    hour: ((date.getHours() % 12) + minutes / 60) * tau / 12,
+    minute: minutes * tau / 60
+  };
+}
+
+function sizeScene() {
+  width = canvas.clientWidth;
+  height = canvas.clientHeight;
+  pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.max(1, Math.round(width * pixelRatio));
+  canvas.height = Math.max(1, Math.round(height * pixelRatio));
+  const small = portrait.matches;
+  scaleX = width / (small ? 2660 : 2560);
+  scaleY = small ? width / 1850 : height / 1600;
+  dialX = small ? width * .5 : 1283 * scaleX;
+  dialY = small ? height * .495 : 797 * scaleY;
+  // Resolve the same CSS scale used by the card type and chrome.
+  unit = small ? Math.min(.72, Math.max(.38, width * .00081)) : Math.min(width / 2560, height * .000703125);
+  const family = getComputedStyle(document.documentElement).getPropertyValue("--chinese");
+  const mobileFont = Math.min(22, Math.max(12, width * .033));
+  cards.forEach(({ anchor }, i) => {
+    const step = steps[i];
+    measuring.font = "500 50px " + family;
+    const naturalWidth = measuring.measureText(step.label).width;
+    const openWidth = Math.max(366, naturalWidth * .9 + 160);
+    // The first label has a wide mount in the reference.
+    const inkWidth = i === 0 ? 195 : step.width - 40;
+    step.mobileWidth = Math.min(width * .45, naturalWidth * mobileFont / 50 + 13);
+    step.openWidth = openWidth;
+    anchor.style.setProperty("--stretch", inkWidth / naturalWidth);
+    anchor.style.setProperty("--width", step.width * unit + "px");
+    anchor.style.setProperty("--open-width", openWidth * unit + "px");
+    anchor.style.setProperty("--mobile-font", mobileFont + "px");
+    anchor.style.setProperty("--mobile-width", step.mobileWidth + "px");
+  });
+  placeCards();
+  if (selectedIndex !== null) {
+    transition = null;
+    hands = stepHands(selectedIndex);
+  }
+  paintDial(new Date());
+}
+
+// In portrait the orbit follows a taller closed curve to give each label room.
+function interpolate(a, b, c, d, t) {
+  return .5 * (2*b + (-a+c)*t + (2*a-5*b+4*c-d)*t*t + (-a+3*b-3*c+d)*t*t*t);
+}
+function pathPoint(path, position) {
+  const k = Math.floor(position);
+  const t = position - k;
+  const a = path[(k+count-1) % count], b = path[k % count];
+  const c = path[(k+1) % count], d = path[(k+2) % count];
+  return [interpolate(a[0],b[0],c[0],d[0],t), interpolate(a[1],b[1],c[1],d[1],t)];
+}
+function placeCards() {
+  const small = portrait.matches;
+  const angle = phase * tau / count;
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  const pad = small ? 5 : 10 * unit;
+  positions = cards.map((card, i) => {
+    let x, y;
+    if (small) {
+      const point = pathPoint(portraitPath, i + phase);
+      x = point[0] * width;
+      y = point[1] * height;
+    } else {
+      // Rotate each original reference point in the plane of the ellipse.
+      // Every label travels through exactly the same angle per second.
+      const dx = steps[i].point[0] - 1283;
+      const dy = (steps[i].point[1] - 797) / .49;
+      x = (1283 + dx * cos - dy * sin) * width / 2560;
+      y = (797 + (dx * sin + dy * cos) * .49) * height / 1600;
+    }
+    const cardWidth = small ? steps[i].mobileWidth : (i === selectedIndex ? steps[i].openWidth : steps[i].width) * unit;
+    x = Math.max(cardWidth/2 + pad, Math.min(width - cardWidth/2 - pad, x));
+    return { x, y, cardWidth };
+  });
+  // At the shallow ends of the orbit, longer labels can become neighbours.
+  // Keep a small gap as they pass, without changing their travel speed.
+  cards.forEach(({ anchor }, i) => {
+    const p = positions[i];
+    const cardHeight = small ? Math.min(40,Math.max(24,height*.031)) : 60 * unit;
+    let fit = 1;
+    for (const j of [(i + count - 1) % count, (i + 1) % count]) {
+      const q = positions[j];
+      const dy = Math.abs(p.y - q.y);
+      const available = Math.abs(p.x - q.x) - 4 * unit;
+      const target = (p.cardWidth + q.cardWidth) / 2;
+      if (dy < cardHeight + 5 * unit && available < target) {
+        const blend = Math.min(1, (cardHeight + 5 * unit - dy) / (5 * unit));
+        fit = Math.min(fit, 1 - blend * (1 - Math.max(.6, available / target)));
+      }
+    }
+    anchor.style.transform = "translate3d(" + p.x.toFixed(2) + "px," + p.y.toFixed(2) + "px,0) scaleX(" + fit.toFixed(3) + ")";
+  });
+}
+
+function stepHands(i) {
+  const p = positions[i];
+  // Undo the perspective flattening before aiming at a label in screen space.
+  const direction = Math.atan2((p.x - dialX) / scaleX, (dialY - p.y) / (scaleY * .37));
+  const halfSpan = steps[i].seconds * tau / 7200;
+  const first = direction - halfSpan;
+  const last = direction + halfSpan;
+  // Keep the longer tip on the outer side of the projected light column.
+  return Math.abs(Math.sin(first)) > Math.abs(Math.sin(last))
+    ? { hour: last, minute: first }
+    : { hour: first, minute: last };
+}
+function ahead(start, target, extraTurns) {
+  return start + ((target - start) % tau + tau) % tau + extraTurns * tau;
+}
+function choose(index) {
+  selectedIndex = index;
+  cards.forEach(({ button }, i) => button.setAttribute("aria-pressed", String(i === index)));
+  placeCards();
+  const target = index === null ? liveHands(new Date()) : stepHands(index);
+  if (motion.matches) {
+    transition = null;
+    hands = target;
+  } else {
+    transition = {
+      start: performance.now(), duration: index === null ? 700 : 1060,
+      from: { ...hands },
+      to: { hour: ahead(hands.hour, target.hour, 1), minute: ahead(hands.minute, target.minute, 2) }
+    };
+  }
+  if (index === null) {
+    status.textContent = "已回到本地时间，步骤继续环绕表盘。";
+  } else {
+    const step = steps[index];
+    canvas.setAttribute("aria-label", step.name + "，约 " + step.duration);
+    status.textContent = step.label + "，四人份约 " + step.duration + "。再次点击或按 TIME 回到现在。";
+  }
+  liveTimeText = "";
+}
+
+function paintDial(date) {
+  const offsetX = dialX - 1283 * scaleX;
+  const offsetY = dialY - 797 * scaleY;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.setTransform(pixelRatio * scaleX,0,0,pixelRatio * scaleY,pixelRatio * offsetX,pixelRatio * offsetY);
+  const beatPulse = beat && !motion.matches ? Math.exp(-date.getMilliseconds() / 115) : 0;
+  drawDial(ctx, { ...hands, beatPulse, lightTop: -offsetY / scaleY - 1 });
+}
+function frame(now) {
+  const delta = lastFrame ? Math.min(100, now - lastFrame) : 0;
+  lastFrame = now;
+  const date = new Date();
+  const live = selectedIndex === null;
+  if (live && !heldPointer && !motion.matches) {
+    phase = (phase + delta * count / period) % count;
+    placeCards();
+  }
+  if (transition) {
+    const t = Math.min(1, (now - transition.start) / transition.duration);
+    const ease = 1 - Math.pow(1 - t, 3);
+    hands.hour = transition.from.hour + (transition.to.hour - transition.from.hour) * ease;
+    hands.minute = transition.from.minute + (transition.to.minute - transition.from.minute) * ease;
+    if (t === 1) transition = null;
+  } else if (live) {
+    hands = liveHands(date);
+  }
+  const time = String(date.getHours()).padStart(2,"0") + ":" + String(date.getMinutes()).padStart(2,"0");
+  if (time !== liveTimeText) {
+    liveTimeText = time;
+    timeButton.title = "回到本地时间 " + time;
+    if (live) canvas.setAttribute("aria-label", "本地时间 " + time);
+  }
+  paintDial(date);
+  frameId = requestAnimationFrame(frame);
+}
+
+window.addEventListener("pointerup", () => { heldPointer = false; });
+window.addEventListener("pointercancel", () => { heldPointer = false; });
+window.addEventListener("blur", () => { heldPointer = false; });
+timeButton.addEventListener("click", () => { if (selectedIndex !== null) choose(null); });
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && selectedIndex !== null) {
+    choose(null);
+    timeButton.focus();
+  }
+});
+beatButton.addEventListener("click", () => {
+  beat = !beat;
+  beatButton.setAttribute("aria-pressed", String(beat));
+  beatButton.querySelector(".switch-value").textContent = beat ? "ON" : "OFF";
+});
+motion.addEventListener("change", () => {
+  transition = null;
+  hands = selectedIndex === null ? liveHands(new Date()) : stepHands(selectedIndex);
+});
+document.addEventListener("visibilitychange", () => {
+  cancelAnimationFrame(frameId);
+  if (!document.hidden) {
+    heldPointer = false;
+    lastFrame = 0;
+    frameId = requestAnimationFrame(frame);
+  }
+});
+new ResizeObserver(sizeScene).observe(document.querySelector("#scene"));
+sizeScene();
+frameId = requestAnimationFrame(frame);
+
+  })();
+  </script>
+</body>
+</html>
