@@ -464,7 +464,9 @@ function createSoundEngine(soundUrls) {
 function createSoundGallery(stage, media, steps, audio, reducedMotion) {
   const tools = media.filter(item => item.kind === "tool");
   const actions = media.filter(item => item.kind === "action");
-  const sequence = tools.flatMap((tool, i) => [tool, actions[i]]);
+  const ringSequence = tools.flatMap((tool, i) => [tool, actions[i]]);
+  const ringPosition = new Map(ringSequence.map((item, i) => [item.index, i]));
+  const sequence = [...media].sort((a, b) => a.index - b.index);
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
   let active = false;
   let width = 0, height = 0;
@@ -544,7 +546,8 @@ function createSoundGallery(stage, media, steps, audio, reducedMotion) {
     const cx = width * .5;
     const cy = height * .5;
     cards.forEach((button, i) => {
-      const phase = turn + i * 2 * Math.PI / cards.length;
+      const ringIndex = ringPosition.get(Number(button.dataset.index));
+      const phase = turn + ringIndex * 2 * Math.PI / cards.length;
       const z = Math.sin(phase) * Math.cos(inputPitch);
       const perspective = 1 / (1 - z * .23);
       const x = Math.cos(phase) * rx;
